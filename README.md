@@ -16,6 +16,24 @@ npm run dev
 ```
 生产构建：`npm run build`
 
+## 部署到 Cloudflare Pages
+
+仓库已加入 `wrangler.toml`，可直接使用 Cloudflare Pages 的 Git 集成部署，无需 Worker 后端。
+
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
+2. 打开 **Workers & Pages → Create → Pages → Connect to Git**。
+3. 选择 GitHub 仓库 `unclay/open-world-mvp`，生产分支选择 `master`。
+4. 构建设置：
+   - Framework preset：**Vite**
+   - Build command：`npm run build`
+   - Build output directory：`dist`
+   - Root directory：`/`
+5. 点击 **Save and Deploy**。之后推送到 `master` 会自动重新部署。
+
+也可以在已有 Pages 项目中将 Git 仓库连接到该项目。项目配置文件：`wrangler.toml`；静态响应头：`public/_headers`。
+
+> 首次部署需要在 Cloudflare Dashboard 中完成 GitHub 授权和项目创建；当前仓库已准备好构建配置，但尚未连接到你的 Cloudflare 账号，因此还没有可用的线上预览地址。
+
 ## 操作
 - WASD / 方向键：移动
 - Shift：奔跑
