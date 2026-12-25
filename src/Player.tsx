@@ -99,7 +99,7 @@ export default function Player() {
     }, true);
 
     if (jump.current) {
-      if (Math.abs(velocity.y) < 0.12) {
+      if (jumpTime.current === 0 && Math.abs(velocity.y) < 0.12) {
         rb.applyImpulse({ x: 0, y: 5.2, z: 0 }, true);
         jumpTime.current = 0.001;
       }
@@ -111,7 +111,7 @@ export default function Player() {
     const targetFrequency = speed > 0.15 ? (running ? 12 : 8) : 0;
     phase.current += dt * targetFrequency;
     if (jumpTime.current > 0) jumpTime.current += dt;
-    if (Math.abs(velocity.y) < 0.12 && jumpTime.current > 0.12) jumpTime.current = 0;
+    if (jumpTime.current > 0.85) jumpTime.current = 0;
 
     const characterGroup = character.current;
     if (characterGroup && speed > 0.12) {
