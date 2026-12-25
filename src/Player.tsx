@@ -38,6 +38,7 @@ export default function Player() {
     let lastX = 0;
     let lastY = 0;
     const pd = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') { if (e.clientX < window.innerWidth * 0.38) return; dragging = true; lastX = e.clientX; lastY = e.clientY; return; }
       if (e.button !== 2) return;
       dragging = true;
       lastX = e.clientX;
@@ -78,15 +79,16 @@ export default function Player() {
     const rb = body.current;
     if (!rb) return;
 
-    const forward = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown'));
-    const side = Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft'));
+    const touch = useGameStore.getState();
+    const forward = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown')) + touch.touchY;
+    const side = Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft')) + touch.touchX;
     const input = new THREE.Vector2(side, forward);
     if (input.lengthSq() > 1) input.normalize();
 
     const cameraForward = new THREE.Vector3(-Math.sin(yaw.current), 0, -Math.cos(yaw.current));
     const cameraRight = new THREE.Vector3(-cameraForward.z, 0, cameraForward.x);
     const move = cameraForward.multiplyScalar(input.y).add(cameraRight.multiplyScalar(input.x));
-    const running = keys.has('ShiftLeft') || keys.has('ShiftRight');
+    const running = keys.has('ShiftLeft') || keys.has('ShiftRight') || touch.touchRun;
     const maxSpeed = running ? 8 : 4.5;
     if (move.lengthSq() > 0) move.normalize();
 
@@ -98,7 +100,7 @@ export default function Player() {
       z: THREE.MathUtils.lerp(velocity.z, move.z * maxSpeed, blend),
     }, true);
 
-    if (jump.current) {
+    if (jump.current || touch.touchJump) {
       if (jumpTime.current === 0 && Math.abs(velocity.y) < 0.12) {
         rb.applyImpulse({ x: 0, y: 5.2, z: 0 }, true);
         jumpTime.current = 0.001;
