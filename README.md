@@ -14,25 +14,39 @@
 npm install
 npm run dev
 ```
-生产构建：`npm run build`
 
-## 部署到 Cloudflare Pages
+生产构建：
+```bash
+npm run build
+```
 
-仓库已加入 `wrangler.toml`，可直接使用 Cloudflare Pages 的 Git 集成部署，无需 Worker 后端。
+## 部署到 Cloudflare Workers（Static Assets）
 
-1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)。
-2. 打开 **Workers & Pages → Create → Pages → Connect to Git**。
-3. 选择 GitHub 仓库 `unclay/open-world-mvp`，生产分支选择 `master`。
-4. 构建设置：
-   - Framework preset：**Vite**
-   - Build command：`npm run build`
-   - Build output directory：`dist`
-   - Root directory：`/`
-5. 点击 **Save and Deploy**。之后推送到 `master` 会自动重新部署。
+本项目是 Vite 静态前端，不需要单独的 Worker 入口文件。仓库根目录的 `wrangler.toml` 已配置将构建产物 `dist/` 作为 Workers Static Assets 部署，并启用单页应用路由回退。
 
-也可以在已有 Pages 项目中将 Git 仓库连接到该项目。项目配置文件：`wrangler.toml`；静态响应头：`public/_headers`。
+首次部署：
 
-> 首次部署需要在 Cloudflare Dashboard 中完成 GitHub 授权和项目创建；当前仓库已准备好构建配置，但尚未连接到你的 Cloudflare 账号，因此还没有可用的线上预览地址。
+1. 安装依赖并构建：
+   ```bash
+   npm install
+   npm run build
+   ```
+2. 登录 Cloudflare：
+   ```bash
+   npx wrangler login
+   ```
+3. 部署静态资源：
+   ```bash
+   npx wrangler deploy
+   ```
+
+之后每次更新代码，重新执行：
+```bash
+npm run build
+npx wrangler deploy
+```
+
+也可以在 Cloudflare Dashboard 的 Workers & Pages 中管理 Worker、绑定自定义域名和查看部署记录。首次运行 Wrangler 时，按提示确认账号与项目名称。
 
 ## 操作
 - WASD / 方向键：移动
