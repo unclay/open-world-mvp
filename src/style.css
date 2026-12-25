@@ -1,6 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap');
-*{box-sizing:border-box}html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}body{font-family:Manrope,sans-serif;background:#101a17}canvas{display:block}
-.hud{position:fixed;inset:0;pointer-events:none;color:#fff;padding:28px 32px;text-shadow:0 2px 12px #17251dcc}
+*{box-sizing:border-box}html,body,#root{width:100%;height:100%;margin:0;overflow:hidden}body{font-family:Manrope,sans-serif;background:#101a17;overscroll-behavior:none}canvas{display:block;touch-action:none}
+.hud{position:fixed;inset:0;pointer-events:none;color:#fff;padding:28px 32px;text-shadow:0 2px 12px #17251dcc;z-index:2}
 .brand{font-size:13px;font-weight:800;letter-spacing:.18em}.brand span{color:#d3e2d2;font:10px 'DM Mono',monospace}
-.help{position:absolute;left:32px;bottom:30px;color:#f0f5eb;font:11px 'DM Mono',monospace;letter-spacing:.03em}
+.help{position:absolute;left:32px;bottom:30px;color:#f0f5eb;font:11px 'DM Mono',monospace;letter-spacing:.03em}.mobile-help{display:none}
 .status{position:absolute;right:32px;bottom:30px;font:11px 'DM Mono',monospace;color:#e5eee1}.status b{font-size:18px;margin-left:8px}
+.touch-controls{display:none}
+@media (pointer:coarse), (max-width:800px){
+ .hud{padding:18px}.desktop-help{display:none}.mobile-help{display:block;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font-size:10px}
+ .status{right:18px;top:17px;bottom:auto;font-size:10px}.status b{font-size:15px}
+ .touch-controls{display:block;position:fixed;inset:0;z-index:3;pointer-events:none;touch-action:none}
+ .joystick-zone{position:absolute;left:18px;bottom:24px;width:144px;height:144px;border-radius:50%;pointer-events:auto;touch-action:none;display:grid;place-items:center}
+ .joystick-base{width:116px;height:116px;border-radius:50%;border:2px solid #ffffff70;background:#17251d55;box-shadow:inset 0 0 24px #0005;display:grid;place-items:center}
+ .joystick-knob{width:48px;height:48px;border-radius:50%;background:#e8f0dfd9;border:2px solid #fff;box-shadow:0 3px 12px #0006;will-change:transform}
+ .action-buttons{position:absolute;right:20px;bottom:28px;display:flex;align-items:flex-end;gap:14px;pointer-events:auto}
+ .action-button{width:62px;height:62px;border-radius:50%;border:1px solid #ffffff9c;background:#24372cbb;color:white;font:700 15px Manrope,sans-serif;box-shadow:0 4px 14px #0005;touch-action:none;user-select:none;-webkit-user-select:none}
+ .jump-button{width:72px;height:72px;background:#a66b35dd}.action-button:active{transform:scale(.94);background:#526c50}
+}
+@media (orientation:portrait) and (pointer:coarse){.mobile-help{bottom:178px}.joystick-zone{bottom:18px}.action-buttons{bottom:22px}}
